@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aprende inglés hablando</title>
-<meta name="description" content="Aprende inglés gratis: conversación con tutores virtuales, 800 diálogos de escucha, 849 palabras, 400 frases de pronunciación, 400 lecciones de gramática y test de nivel en cuatro niveles que se desbloquean.">
+<meta name="description" content="Aprende inglés gratis: conversación con tutores virtuales, 800 diálogos de escucha, 849 palabras, 400 frases de pronunciación, 400 lecciones de gramática, decenas de situaciones de conversación y test de nivel en cuatro niveles que se desbloquean.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -199,6 +199,11 @@ nav.links a:hover{background:#ffffff22;opacity:1}
 .vctrl .row{display:flex;gap:10px;flex-wrap:wrap}
 .prog{height:10px;border-radius:5px;background:var(--soft);overflow:hidden}
 .prog i{display:block;height:100%;background:var(--mint);width:0;transition:width .3s}
+.vopts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media(max-width:420px){.vopts{grid-template-columns:minmax(0,1fr)}}
+.vopts .opt b{color:var(--mute);font-weight:600;margin-right:4px}
+.vfb{min-height:24px;margin:0;font-weight:600}.vfb.good{color:light-dark(#137a4f,#6ee3aa)}.vfb.bad{color:var(--coralInk)}
+.chip svg{width:14px;height:14px;margin-right:5px;flex:none}.chip.lockc{opacity:.6;border-style:dashed}
 .wlist{display:flex;flex-wrap:wrap;gap:6px}
 .wlist span{font-size:14px;padding:3px 10px;border-radius:999px;background:var(--soft)}
 .wlist span.k{background:light-dark(#d9f6e8,#17402f);color:light-dark(#0f6a43,#8ff0c2)}
@@ -320,7 +325,7 @@ footer .logo{color:#fff}
     <a class="btn" href="#hablar">Empezar a hablar</a>
     <a class="btn ghost" href="#test">Hacer el test de nivel</a>
    </div>
-   <div class="facts"><span><b>4</b> tutores con avatar</span><span><b>800</b> diálogos</span><span><b>849</b> palabras</span><span><b>400</b> frases de pronunciación</span><span><b>400</b> lecciones de gramática</span><span><b>4</b> niveles que se desbloquean</span><span>Gratis, sin registro</span></div>
+   <div class="facts"><span><b>4</b> tutores con avatar</span><span><b>86</b> situaciones de conversación</span><span><b>800</b> diálogos</span><span><b>849</b> palabras</span><span><b>400</b> frases de pronunciación</span><span><b>400</b> lecciones de gramática</span><span><b>4</b> niveles que se desbloquean</span><span>Gratis, sin registro</span></div>
   </div>
   <svg class="scene" viewBox="0 0 560 440" role="img" aria-label="Ilustración: una alumna y un tutor conversando en inglés por videollamada">
    <defs>
@@ -399,7 +404,7 @@ footer .logo{color:#fff}
 <section class="band speak" id="hablar">
  <div class="wrap">
   <h2>Conversa en inglés con tu tutor</h2>
-  <p class="lead">Escribe o pulsa el micrófono y habla. Tu tutor te contesta en voz alta siguiendo la situación que elijas y te sugiere respuestas si te quedas en blanco.</p>
+  <p class="lead">Elige entre decenas de situaciones por nivel. Escribe o pulsa el micrófono y habla. Tu tutor te contesta en voz alta siguiendo la situación que elijas y te sugiere respuestas si te quedas en blanco.</p>
   <div class="studio">
    <aside class="stage">
     <div class="big av" id="stageAv"></div>
@@ -496,13 +501,13 @@ footer .logo{color:#fff}
 <section class="band" id="vocabulario">
  <div class="wrap">
   <h2>Vocabulario con tarjetas inteligentes</h2>
-  <p class="lead">Toca la tarjeta para ver el significado y un ejemplo. Cada nivel tiene más de 200 palabras repartidas en temas; al dominar un nivel se abre el siguiente. Marca las que ya sabes: las que fallas vuelven a salir antes. Tu progreso se guarda en este navegador.</p>
+  <p class="lead">Mira la palabra y elige su traducción entre cuatro opciones. Las que fallas vuelven a salir enseguida. Cada tema se abre cuando aciertas el 80 % del anterior, y cada nivel tiene más de 200 palabras. Tu progreso se guarda en este navegador.</p>
   <div class="lvtabs" id="vLv"></div>
   <div class="vtop" id="decks" style="margin-top:0"></div>
   <div class="vstage">
    <div class="flash" id="flash" tabindex="0" role="button" aria-label="Girar tarjeta">
     <div class="in">
-     <div class="f"><div class="word" id="fWord"></div><div class="hint" id="fType"></div><div class="hint">Toca para girar</div></div>
+     <div class="f"><div class="word" id="fWord"></div><div class="hint" id="fType"></div><div class="hint">Elige su traducción</div></div>
      <div class="b"><div class="word" id="bWord" style="font-size:clamp(28px,4vw,40px)"></div><div class="ex" id="bEx"></div><div class="hint" id="bExEs"></div></div>
     </div>
    </div>
@@ -511,12 +516,13 @@ footer .logo{color:#fff}
     <div class="prog"><i id="vProg"></i></div>
     <div class="row">
      <button class="btn blue" id="vSay">Escuchar palabra</button>
-     <button class="btn ghost" id="vFlip">Girar</button>
+     <button class="btn ghost" id="vFlip">Ver ejemplo</button>
     </div>
-    <div class="row">
-     <button class="btn" id="vNo" style="background:#e6453a">Aún no</button>
-     <button class="btn" id="vYes" style="background:#1f9d68">¡La sé!</button>
-    </div>
+    <p class="note" id="vNeed" style="margin:0"></p>
+    <p style="margin:0;font-weight:600">¿Qué significa esta palabra?</p>
+    <div class="vopts" id="vOpts"></div>
+    <p class="vfb" id="vFb" aria-live="polite"></p>
+    <button class="btn hide" id="vNext">Siguiente palabra</button>
     <div>
      <p class="note" style="margin-bottom:8px">Palabras de este tema (en verde, las que ya dominas):</p>
      <div class="wlist" id="wlist"></div>
@@ -692,7 +698,7 @@ function renderProgress(){
  $('#week').innerHTML=w;
  renderSteps();renderLvProg();
 }
-$('#reset').addEventListener('click',()=>{const b=$('#reset');if(b.dataset.c){P={xp:0,days:{},words:0,msgs:0,listen:0,pron:0,level:''};store.set('p',P);store.set('known',{});store.set('kw',{});store.set('dd',{});store.set('pp',{});store.set('gg',{});KW={};DD={};PP={};GG={};b.dataset.c='';b.textContent='Reiniciar progreso';renderProgress();renderDLv();renderVLv();renderPLv();renderGLv();renderGList();renderG();showDlg();renderDeck();renderPcats();resetP();toast('Progreso reiniciado')}else{b.dataset.c='1';b.textContent='Pulsa otra vez para confirmar'}});
+$('#reset').addEventListener('click',()=>{const b=$('#reset');if(b.dataset.c){P={xp:0,days:{},words:0,msgs:0,listen:0,pron:0,level:''};store.set('p',P);store.set('known',{});store.set('kw',{});store.set('dd',{});store.set('pp',{});store.set('gg',{});store.set('cc',{});KW={};DD={};PP={};GG={};CC={};b.dataset.c='';b.textContent='Reiniciar progreso';renderProgress();renderDLv();renderVLv();renderPLv();renderGLv();renderGList();renderG();renderScen();showDlg();renderDeck();renderPcats();resetP();toast('Progreso reiniciado')}else{b.dataset.c='1';b.textContent='Pulsa otra vez para confirmar'}});
 
 /* ---------- strip ---------- */
 const STRIP=[
@@ -756,8 +762,24 @@ const SCEN=[
  {id:'hotel',name:'En el hotel',en:'a hotel receptionist helping a guest check in',open:"Welcome to the Harbour Hotel! Do you have a reservation with us?",openEs:'¡Bienvenido al Harbour Hotel! ¿Tiene una reserva?',script:["Lovely. Could I have your name, please?","How many nights will you be staying?","Would you like breakfast included? It's served from seven to ten.","Here's your key card. You're in room 418. Is there anything else I can help you with?","Enjoy your stay!"]},
  {id:'doctor',name:'En el médico',en:'a friendly doctor asking about the patient\'s symptoms (no real medical advice, just language practice)',open:"Hello, please have a seat. What seems to be the problem today?",openEs:'Hola, siéntese. ¿Qué le ocurre hoy?',script:["I see. How long have you been feeling like this?","Do you have a fever or a headache?","Are you taking any medication at the moment?","Okay. Get plenty of rest and drink lots of water. Do you have any questions?","Take care and feel better soon!"]}
 ];
-$('#scen').innerHTML=SCEN.map(s=>`<option value="${s.id}">${s.name}</option>`).join('');
 let chat=[],scriptI=0,busy=false;
+const CONV_LV=['A2','B1','B2','C1'];
+let CC=store.get('cc',{});
+const SCN={};
+SCEN.forEach(s=>{s.key='x-'+s.id;s.lv=0;SCN[s.key]=s});
+function normConv(k,i,o){const s=o.s;return {key:k+'-'+i,lv:LEVELS.findIndex(l=>l.k===k),name:o.n,desc:o.d,en:o.r,tutor:o.t,open:s[0][0],openEs:s[0][1],script:s.slice(1).map(x=>x[0]),scriptEs:s.slice(1).map(x=>x[1]),sugs:s.map(x=>x[2])}}
+function renderScen(){
+ const cur=$('#scen').value||store.get('scen','x-free');
+ $('#scen').innerHTML=LEVELS.map((l,i)=>{const open=isOpen(i);const list=Object.values(SCN).filter(s=>s.lv===i);if(!list.length)return '';
+  return `<optgroup label="${l.n} · ${l.cefr}${open?'':` · se abre con ${l.xp} XP`}">${list.map(s=>`<option value="${s.key}" ${open?'':'disabled'}>${CC[s.key]?'✓ ':''}${esc(s.name)}</option>`).join('')}</optgroup>`}).join('');
+ if(SCN[cur]&&isOpen(SCN[cur].lv))$('#scen').value=cur;
+}
+async function loadConvs(){
+ for(const l of LEVELS){const a=await loadData('c',l.k);a.forEach((o,i)=>{if(o&&Array.isArray(o.s)&&o.s.length>1){const sc=normConv(l.k,i,o);SCN[sc.key]=sc}})}
+ const had=$('#scen').value;renderScen();
+ if($('#scen').value!==had)startChat();
+}
+const curScen=()=>SCN[$('#scen').value]||SCEN[0];
 function renderStage(){
  $('#stageAv').innerHTML=avatar(tutor.av);$('#stageName').textContent=tutor.name;$('#stageWho').textContent=tutor.role;
 }
@@ -787,12 +809,13 @@ function setSugs(list){
 const DEFAULT_SUGS={free:["It's going well, thanks!","Pretty good. I'm a bit tired.","Not bad. How about you?"],cafe:["Can I have a latte, please?","I'd like a cappuccino.","What do you recommend?"],job:["My name is Ana and I'm a designer.","I have five years of experience in marketing.","I'm a hard-working person."],airport:["Here you are.","Sure, here's my passport.","My booking reference is XJ42P."],hotel:["Yes, I have a reservation.","I booked a double room.","No, do you have any rooms available?"],doctor:["I have a sore throat.","I've had a headache since yesterday.","I feel very tired."]};
 function startChat(){
  stopVoice();
- const sc=SCEN.find(s=>s.id===$('#scen').value)||SCEN[0];
+ const sc=curScen();store.set('scen',sc.key);
  chat=[{role:'assistant',content:sc.open}];scriptI=0;
  $('#msgs').innerHTML='';
  const intro=document.createElement('p');intro.className='note';intro.style.textAlign='center';intro.textContent=`${tutor.name} · ${sc.name}`;$('#msgs').appendChild(intro);
+ if(sc.desc){const d=document.createElement('p');d.className='note';d.style.cssText='text-align:center;margin-top:-10px';d.textContent='Tu papel: '+sc.desc;$('#msgs').appendChild(d)}
  addMsg('assistant',sc.open,sc.openEs);
- setSugs(DEFAULT_SUGS[sc.id]);
+ setSugs(sc.sugs?sc.sugs[0]:DEFAULT_SUGS[sc.id]);
  $('#status').textContent='El tutor sigue el guion de la situación. Responde con tus propias palabras o toca una sugerencia.';
 }
 async function send(text){
@@ -801,23 +824,26 @@ async function send(text){
  addMsg('user',text);chat.push({role:'user',content:text});
  $('#chatIn').value='';setSugs([]);
  P.msgs++;addXP(5);
- const sc=SCEN.find(s=>s.id===$('#scen').value)||SCEN[0];
+ const sc=curScen();
  const typing=document.createElement('div');typing.className='msg t typing';typing.innerHTML='<span></span><span></span><span></span>';$('#msgs').appendChild(typing);$('#msgs').scrollTop=1e6;
  let out=null;
  if(!out||!out.reply){
-  const line=sc.script[Math.min(scriptI,sc.script.length-1)];scriptI++;
-  out={reply:line,reply_es:'',correction:'',note_es:'',suggestions:[],scripted:true};
+  if(scriptI<sc.script.length)out={reply:sc.script[scriptI],reply_es:sc.scriptEs?sc.scriptEs[scriptI]:'',correction:'',note_es:'',suggestions:sc.sugs?sc.sugs[scriptI+1]:[],scripted:true};
+  else out={reply:"That's the end of this conversation. Great job! Choose another situation to keep practising.",reply_es:'Fin de la conversación. ¡Buen trabajo! Elige otra situación para seguir practicando.',correction:'',note_es:'',suggestions:[],scripted:true};
+  scriptI++;
  }
  await new Promise(r=>setTimeout(r,600));typing.remove();
  addMsg('assistant',out.reply,out.reply_es);chat.push({role:'assistant',content:out.reply});
- setSugs(scriptI>=sc.script.length?DEFAULT_SUGS[sc.id]:[]);
+ setSugs(Array.isArray(out.suggestions)&&out.suggestions.length?out.suggestions:[]);
+ const uc=chat.filter(m=>m.role==='user').length;
+ if(uc>=sc.script.length+1&&!CC[sc.key]){CC[sc.key]=1;store.set('cc',CC);addXP(15,'Conversación completada');renderScen()}
  busy=false;
  if($('#autoSpeak').checked)say(out.reply,tutor.voice,1,$('#stageAv'));
 }
 $('#composer').addEventListener('submit',e=>{e.preventDefault();send($('#chatIn').value)});
 $('#chatIn').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send($('#chatIn').value)}});
 $('#restart').addEventListener('click',startChat);
-$('#scen').addEventListener('change',startChat);
+$('#scen').addEventListener('change',()=>{const sc=curScen();$('#lvl').value=CONV_LV[sc.lv]||'A2';startChat()});
 $('#showEs').addEventListener('change',()=>document.querySelectorAll('.es-tr').forEach(x=>x.classList.toggle('hide',!$('#showEs').checked)));
 
 /* ---------- dictation routing ---------- */
@@ -841,18 +867,18 @@ const LEVELS=[
  {k:'dificil',n:'Difícil',cefr:'B2',xp:1000},
  {k:'avanzado',n:'Avanzado',cefr:'C1–C2',xp:2500}
 ];
-const COUNTS={"basico": {"d": 200, "v": 220, "p": 100, "g": 100}, "medio": {"d": 200, "v": 216, "p": 100, "g": 100}, "dificil": {"d": 200, "v": 200, "p": 100, "g": 100}, "avanzado": {"d": 200, "v": 213, "p": 100, "g": 100}};
+const COUNTS={"basico": {"d": 200, "v": 220, "p": 100, "g": 100, "c": 20}, "medio": {"d": 200, "v": 216, "p": 100, "g": 100, "c": 20}, "dificil": {"d": 200, "v": 200, "p": 100, "g": 100, "c": 20}, "avanzado": {"d": 200, "v": 213, "p": 100, "g": 100, "c": 20}};
 const LOCK='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3h1a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1zm2 0h6V7a3 3 0 0 0-6 0z"/></svg>';
 const FALLBACK_D=[
  {id:'basico-f1',t:'Planes para el sábado',c:'Planes',p:['emma','leo'],l:[[0,"Hey Leo, are you free on Saturday?"],[1,"I think so. Why? What's up?"],[0,"There's a food market in the park. Do you want to come with me?"],[1,"Sounds great! What time does it start?"],[0,"It opens at ten, but I want to get there at eleven."],[1,"Perfect. Shall we meet at the bus stop near my house?"]],q:[["¿Dónde está el mercado?",["En la playa","En el parque","En el centro comercial"],1],["¿A qué hora abre?",["A las 10:00","A las 11:00","A las 10:30"],0],["¿Dónde quedan?",["En el parque","En casa de Emma","En la parada del autobús"],2]]},
  {id:'basico-f2',t:'En la tienda de ropa',c:'Compras',p:['leo','priya'],l:[[1,"Hello! Can I help you?"],[0,"Yes, please. I'm looking for a blue T-shirt."],[1,"What size are you?"],[0,"Medium, I think."],[1,"Here you are. It's fifteen dollars."],[0,"Great, I'll take it. Can I pay by card?"]],q:[["¿Qué busca Leo?",["Una camiseta azul","Unos pantalones","Una chaqueta roja"],0],["¿Qué talla?",["Pequeña","Mediana","Grande"],1],["¿Cuánto cuesta?",["$50","$5","$15"],2]]}
 ];
-const DATA={d:{},v:{},p:{},g:{}};
+const DATA={d:{},v:{},p:{},g:{},c:{}};
 async function loadData(kind,k){
  if(DATA[kind][k])return DATA[kind][k];
  let a=null;
- try{const r=await fetch(`data/${{d:'dialogs',v:'vocab',p:'pron',g:'gram'}[kind]}-${k}.json`);if(!r.ok)throw new Error(r.status);a=await r.json();if(!Array.isArray(a))a=null}catch(e){a=null}
- if(!a)a=k==='basico'?(kind==='g'?GRAM:kind==='p'?Object.entries(PRON).flatMap(([c,xs])=>xs.map(x=>[x[0],x[1],c])):kind==='d'?FALLBACK_D:Object.entries(OLD_DECKS).flatMap(([th,ws])=>ws.map(w=>[w[0],w[1],w[2],w[3],w[4],th]))):[];
+ try{const r=await fetch(`data/${{d:'dialogs',v:'vocab',p:'pron',g:'gram',c:'conv'}[kind]}-${k}.json`);if(!r.ok)throw new Error(r.status);a=await r.json();if(!Array.isArray(a))a=null}catch(e){a=null}
+ if(!a)a=kind==='c'?[]:k==='basico'?(kind==='g'?GRAM:kind==='p'?Object.entries(PRON).flatMap(([c,xs])=>xs.map(x=>[x[0],x[1],c])):kind==='d'?FALLBACK_D:Object.entries(OLD_DECKS).flatMap(([th,ws])=>ws.map(w=>[w[0],w[1],w[2],w[3],w[4],th]))):[];
  DATA[kind][k]=a;return a;
 }
 let DD=store.get('dd',{});      // dialog id -> score
@@ -870,7 +896,7 @@ function checkUnlock(){
   $('#mT').textContent=`¡Nivel ${l.n} desbloqueado!`;
   $('#mP').textContent=`Tienes ${COUNTS[l.k].d} diálogos, ${COUNTS[l.k].v} palabras y ${COUNTS[l.k].p} frases de pronunciación y ${COUNTS[l.k].g} lecciones de gramática nuevas de nivel ${l.cefr} esperándote.`;
   $('#lvModal').classList.remove('hide');$('#mGo').focus();
-  renderDLv();renderVLv();renderPLv();renderGLv();renderLvProg();
+  renderDLv();renderVLv();renderPLv();renderGLv();renderLvProg();renderScen();
  }
 }
 $('#mGo').addEventListener('click',()=>{$('#lvModal').classList.add('hide');const u=P.unl||0;dLv=u;vLv=u;pLv=u;gLv=u;renderDLv();renderVLv();renderPLv();renderGLv();openDlgLevel();openVocabLevel();openPronLevel();openGramLevel();document.getElementById('escuchar').scrollIntoView()});
@@ -978,7 +1004,7 @@ function initLevels(){
  const old=store.get('known',{});OLDW=new Set();
  for(const k of Object.keys(old)){const [th,i]=k.split(':');const w=OLD_DECKS[th]&&OLD_DECKS[th][+i];if(w)OLDW.add(w[0].toLowerCase())}
  if(OLDW.size)store.set('known',{});
- dLv=Math.min(pos.lv||0,calcUnlock());vLv=Math.min(vpos.lv||0,calcUnlock());pLv=Math.min(ppos.lv||0,calcUnlock());gLv=Math.min(gpos.lv||0,calcUnlock());checkUnlock();renderDLv();renderVLv();renderPLv();renderGLv();openDlgLevel();openVocabLevel();openPronLevel();openGramLevel();renderLvProg();
+ dLv=Math.min(pos.lv||0,calcUnlock());vLv=Math.min(vpos.lv||0,calcUnlock());pLv=Math.min(ppos.lv||0,calcUnlock());gLv=Math.min(gpos.lv||0,calcUnlock());checkUnlock();renderDLv();renderVLv();renderPLv();renderGLv();openDlgLevel();openVocabLevel();openPronLevel();openGramLevel();renderLvProg();loadConvs();
 }
 
 /* ---------- pronunciation ---------- */
@@ -1068,60 +1094,100 @@ const OLD_DECKS={
 };
 let OLDW=new Set();
 let vpos=store.get('vpos',{lv:0,th:{}});
-let vLv=0,vList=[],theme='',queue=[],card=null;
+let vLv=0,vList=[],theme='',queue=[],card=null,vAnswered=false;
+const PASS=.8;
 const wkey=w=>LEVELS[vLv].k+':'+w[0].toLowerCase();
+const themesOf=()=>[...new Set(vList.map(w=>w[5]))];
+const thWords=t=>t==='*'?vList:vList.filter(w=>w[5]===t);
+const thKnown=t=>thWords(t).filter(w=>KW[wkey(w)]).length;
+const thPct=t=>{const n=thWords(t).length;return n?thKnown(t)/n:0};
+function themeOpen(t){const ts=themesOf();if(t==='*')return ts.length>0&&ts.every(x=>thPct(x)>=PASS);const i=ts.indexOf(t);return i<=0||thPct(ts[i-1])>=PASS&&themeOpen(ts[i-1])}
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 function renderVLv(){$('#vLv').innerHTML=lvTabsHTML(vLv,'v')}
 $('#vLv').addEventListener('click',e=>{const b=e.target.closest('[data-lv]');if(!b)return;const i=+b.dataset.lv;if(!isOpen(i)){toast(needTx(i));return}vLv=i;renderVLv();openVocabLevel()});
 async function openVocabLevel(){
  const lv=vLv;const a=await loadData('v',LEVELS[lv].k);if(lv!==vLv)return;
  vList=a;
- // apply migrated progress
  if(OLDW.size){let ch=false;for(const w of a){const k=LEVELS[lv].k+':'+w[0].toLowerCase();if(OLDW.has(w[0].toLowerCase())&&!KW[k]){KW[k]=1;ch=true}}if(ch){store.set('kw',KW);renderProgress()}}
- const themes=[...new Set(a.map(w=>w[5]))];
- const saved=vpos.th[LEVELS[lv].k];
- theme=saved==='*'||themes.includes(saved)?saved:(themes[0]||'*');
+ const ts=themesOf();const saved=vpos.th[LEVELS[lv].k];
+ theme=(saved==='*'||ts.includes(saved))&&themeOpen(saved)?saved:(ts.find(t=>themeOpen(t)&&thPct(t)<PASS)||ts.filter(themeOpen).pop()||ts[0]||'*');
  vpos.lv=lv;store.set('vpos',vpos);
  buildQueue();renderDeck();
 }
-const themeWords=()=>theme==='*'?vList:vList.filter(w=>w[5]===theme);
 function buildQueue(){
- const ws=themeWords();
- queue=ws.map((w,i)=>i).filter(i=>!KW[wkey(ws[i])]);
- if(!queue.length)queue=ws.map((_,i)=>i);
- if(theme==='*')queue.sort(()=>Math.random()-.5);
+ const ws=thWords(theme);
+ const idx=ws.map((_,i)=>i);
+ const unk=shuffle(idx.filter(i=>!KW[wkey(ws[i])]));
+ queue=unk.length?unk:shuffle(idx);
+}
+function renderChips(){
+ const ts=themesOf();
+ $('#decks').innerHTML=ts.map(k=>{const t=thWords(k).length,n=thKnown(k),op=themeOpen(k),ok=n/t>=PASS;
+  return `<button class="chip ${k===theme?'on':''} ${op?'':'lockc'}" data-dk="${esc(k)}">${op?'':LOCK}${esc(k)} · ${n}/${t}${ok?' ✓':''}</button>`}).join('')
+  +(vList.length?`<button class="chip ${theme==='*'?'on':''} ${themeOpen('*')?'':'lockc'}" data-dk="*">${themeOpen('*')?'':LOCK}Repaso del nivel</button>`:'');
 }
 function renderDeck(){
- const ws=themeWords();
- const themes=[...new Set(vList.map(w=>w[5]))];
- $('#decks').innerHTML=themes.map(k=>{const t=vList.filter(w=>w[5]===k),n=t.filter(w=>KW[LEVELS[vLv].k+':'+w[0].toLowerCase()]).length;return `<button class="chip ${k===theme?'on':''}" data-dk="${esc(k)}">${esc(k)} · ${n}/${t.length}</button>`}).join('')+(vList.length?`<button class="chip ${theme==='*'?'on':''}" data-dk="*">Mezcla del nivel</button>`:'');
- if(!ws.length){$('#deckName').textContent='No disponible';$('#fWord').textContent='—';$('#wlist').innerHTML='';return}
- $('#deckName').textContent=theme==='*'?`${LEVELS[vLv].n} · mezcla`:theme;
- const n=ws.filter(w=>KW[wkey(w)]).length;
+ renderChips();
+ const ws=thWords(theme);
+ if(!ws.length){$('#deckName').textContent='No disponible';$('#fWord').textContent='—';$('#wlist').innerHTML='';$('#vOpts').innerHTML='';return}
+ $('#deckName').textContent=theme==='*'?`${LEVELS[vLv].n} · repaso`:theme;
+ const n=ws.filter(w=>KW[wkey(w)]).length,need=Math.ceil(ws.length*PASS);
  $('#vCount').textContent=`${n} / ${ws.length}`;$('#vProg').style.width=(n/ws.length*100)+'%';
+ $('#vNeed').textContent=theme==='*'?'Repaso de todas las palabras del nivel.':n>=need?'¡Tema superado! Ya puedes pasar al siguiente.':`Acierta ${need} palabras (80 %) para abrir el siguiente tema. Te faltan ${need-n}.`;
  $('#wlist').innerHTML=ws.map(w=>`<span class="${KW[wkey(w)]?'k':''}">${esc(w[0])}</span>`).join('');
  if(!queue.length)buildQueue();
  card=queue[0];const w=ws[card];
+ vAnswered=false;
  $('#flash').classList.remove('flip');
  $('#fWord').textContent=w[0];$('#fType').textContent=w[2];$('#bWord').textContent=w[1];$('#bEx').textContent='«'+w[3]+'»';$('#bExEs').textContent=w[4];
+ // options: correct + 3 distractors (same theme first)
+ const pool=shuffle(ws.filter(x=>x!==w).map(x=>x[1]).concat(shuffle(vList.filter(x=>x[5]!==w[5]).map(x=>x[1])).slice(0,12)));
+ const opts=[w[1]];for(const o of pool){if(opts.length>=4)break;if(!opts.some(x=>x.toLowerCase()===o.toLowerCase()))opts.push(o)}
+ shuffle(opts);
+ $('#vOpts').innerHTML=opts.map((o,i)=>`<button class="opt" data-vo="${i}" data-ok="${o===w[1]?1:0}"><b>${i+1}.</b> ${esc(o)}</button>`).join('');
+ $('#vFb').textContent='';$('#vFb').className='vfb';$('#vNext').classList.add('hide');
 }
-$('#decks').addEventListener('click',e=>{const b=e.target.closest('[data-dk]');if(!b)return;theme=b.dataset.dk;vpos.th[LEVELS[vLv].k]=theme;store.set('vpos',vpos);buildQueue();renderDeck()});
-const flip=()=>$('#flash').classList.toggle('flip');
+function answerV(b){
+ if(vAnswered||!b)return;vAnswered=true;
+ const ws=thWords(theme),w=ws[card],ok=b.dataset.ok==='1';
+ $('#vOpts').querySelectorAll('.opt').forEach(x=>{if(x.dataset.ok==='1')x.classList.add('ok');else if(x===b)x.classList.add('no')});
+ $('#flash').classList.add('flip');
+ const before=theme!=='*'&&thPct(theme)>=PASS;
+ if(ok){
+  const k=wkey(w);
+  $('#vFb').textContent='¡Correcto!';$('#vFb').className='vfb good';
+  if(!KW[k]){KW[k]=1;store.set('kw',KW);P.words++;addXP(3)}
+  queue.shift();
+ }else{
+  $('#vFb').textContent=`Era «${w[1]}». La volverás a ver pronto.`;$('#vFb').className='vfb bad';
+  const c=queue.shift();queue.splice(Math.min(3,queue.length),0,c);
+ }
+ if(!queue.length)buildQueue();
+ if(theme!=='*'&&!before&&thPct(theme)>=PASS){
+  const ts=themesOf(),nx=ts[ts.indexOf(theme)+1];
+  toast(nx?`¡80 % en ${theme}! Se abre «${nx}»`:`¡Has superado todos los temas de ${LEVELS[vLv].n}!`);
+ }
+ renderChips();renderVLv();checkUnlock();
+ const n=ws.filter(x=>KW[wkey(x)]).length;$('#vCount').textContent=`${n} / ${ws.length}`;$('#vProg').style.width=(n/ws.length*100)+'%';
+ $('#vNext').classList.remove('hide');$('#vNext').focus();
+}
+$('#vOpts').addEventListener('click',e=>answerV(e.target.closest('[data-vo]')));
+$('#vNext').addEventListener('click',()=>{
+ const ws=thWords(theme);
+ if(theme!=='*'&&thPct(theme)>=PASS&&ws.every(w=>KW[wkey(w)])){const ts=themesOf(),nx=ts[ts.indexOf(theme)+1];if(nx){theme=nx;vpos.th[LEVELS[vLv].k]=nx;store.set('vpos',vpos);buildQueue()}}
+ renderDeck();
+});
+document.addEventListener('keydown',e=>{
+ if(!document.getElementById('vocabulario').contains(document.activeElement)&&document.activeElement!==document.body)return;
+ if(/^[1-4]$/.test(e.key)&&!vAnswered){const b=$(`#vOpts [data-vo="${+e.key-1}"]`);if(b&&document.getElementById('vocabulario').getBoundingClientRect().top<innerHeight){answerV(b)}}
+});
+$('#decks').addEventListener('click',e=>{const b=e.target.closest('[data-dk]');if(!b)return;const t=b.dataset.dk;
+ if(!themeOpen(t)){const ts=themesOf();const prev=t==='*'?'todos los temas':`«${ts[ts.indexOf(t)-1]}»`;toast(`Consigue el 80 % en ${prev} para abrir este tema`);return}
+ theme=t;vpos.th[LEVELS[vLv].k]=theme;store.set('vpos',vpos);buildQueue();renderDeck()});
+const flip=()=>{if(!vAnswered){toast('Primero elige la traducción correcta');return}$('#flash').classList.toggle('flip')};
 $('#flash').addEventListener('click',flip);$('#flash').addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();flip()}});
 $('#vFlip').addEventListener('click',flip);
-$('#vSay').addEventListener('click',()=>{const w=themeWords()[card];if(w)say(w[0]+'. '+w[3],tutor.voice,.9)});
-$('#vYes').addEventListener('click',()=>{
- const ws=themeWords(),w=ws[card];if(!w)return;const k=wkey(w);
- if(!KW[k]){KW[k]=1;store.set('kw',KW);P.words++;addXP(3)}
- queue.shift();
- if(!queue.length){
-  const lk=LEVELS[vLv].k;
-  if(vDone(lk)>=vList.length)toast(`¡Dominas todo el vocabulario del nivel ${LEVELS[vLv].n}!`);
-  else{const themes=[...new Set(vList.map(x=>x[5]))];const nx=themes.find(t=>vList.some(x=>x[5]===t&&!KW[lk+':'+x[0].toLowerCase()]));toast('¡Tema completado!');if(nx&&theme!=='*'){theme=nx;vpos.th[lk]=nx;store.set('vpos',vpos)}}
-  buildQueue();
- }
- renderVLv();renderDeck();checkUnlock();
-});
-$('#vNo').addEventListener('click',()=>{const c=queue.shift();queue.splice(Math.min(2,queue.length),0,c);renderDeck()});
+$('#vSay').addEventListener('click',()=>{const w=thWords(theme)[card];if(w)say(w[0]+'. '+w[3],tutor.voice,.9)});
 
 /* ---------- grammar ---------- */
 const GRAM=[
@@ -1244,7 +1310,7 @@ $('#tBox').addEventListener('click',e=>{
 /* ---------- init ---------- */
 renderTutors();renderStage();
 if(P.level&&W[P.level])$('#lvl').value=P.level;
-startChat();renderTest();renderProgress();initLevels();
+renderScen();startChat();renderTest();renderProgress();initLevels();
 
 /* ---------- speech recognition ---------- */
 {
