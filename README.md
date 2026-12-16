@@ -8,7 +8,7 @@ Web para aprender inglés en español, de nivel básico a avanzado. Es una sola 
 - **Escuchar:** 800 diálogos (200 por nivel) con preguntas de comprensión y transcripción.
 - **Pronunciar:** 400 frases (100 por nivel) agrupadas por sonido, con reconocimiento de voz y puntuación.
 - **Vocabulario:** 849 palabras en tarjetas, organizadas por temas.
-- **Gramática:** 7 temas con ejemplos y mini test.
+- **Gramática:** 400 lecciones (100 por nivel) con explicación, fórmula, ejemplos, error típico y mini test, con buscador.
 - **Test de nivel:** 12 preguntas (A1–C1).
 - **Progreso:** XP, racha diaria y meta del día.
 
@@ -40,4 +40,5 @@ index.html              # página, estilos y lógica
 data/dialogs-*.json     # diálogos por nivel
 data/vocab-*.json       # vocabulario por nivel
 data/pron-*.json        # frases de pronunciación por nivel
+data/gram-*.json        # lecciones de gramática por nivel
 ```

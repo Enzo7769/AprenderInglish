@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aprende inglés hablando</title>
-<meta name="description" content="Aprende inglés gratis: conversación con tutores virtuales, 800 diálogos de escucha, 849 palabras, 400 frases de pronunciación, gramática y test de nivel en cuatro niveles que se desbloquean.">
+<meta name="description" content="Aprende inglés gratis: conversación con tutores virtuales, 800 diálogos de escucha, 849 palabras, 400 frases de pronunciación, 400 lecciones de gramática y test de nivel en cuatro niveles que se desbloquean.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -207,10 +207,15 @@ nav.links a:hover{background:#ffffff22;opacity:1}
 .gram{background:var(--soft)}
 .gwrap{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:18px;margin-top:26px}
 @media(max-width:860px){.gwrap{grid-template-columns:minmax(0,1fr)}}
-.gtabs{display:flex;flex-direction:column;gap:6px}
-@media(max-width:860px){.gtabs{flex-direction:row;overflow-x:auto}.gtabs button{flex:none}}
-.gtabs button{text-align:left;min-height:48px;padding:10px 14px;border-radius:14px;border:0;background:transparent;color:var(--ink);font-weight:600}
+.gside{display:flex;flex-direction:column;gap:10px}
+.gside input{min-height:46px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);padding:10px 14px}
+.gtabs{display:flex;flex-direction:column;gap:4px;max-height:640px;overflow-y:auto;padding-right:4px}
+@media(max-width:860px){.gtabs{max-height:280px}}
+.gtabs button{flex:none;text-align:left;min-height:48px;padding:9px 12px;border-radius:14px;border:0;background:transparent;color:var(--ink);font-weight:600;font-size:15px;display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:6px;align-items:start}
+.gtabs button .n{color:var(--mute);font-weight:500}
+.gtabs button .ck{color:light-dark(#137a4f,#6ee3aa);font-weight:700}
 .gtabs button small{display:block;font-weight:500;color:var(--mute);font-size:13px}
+.gnav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:10px;padding-top:16px;border-top:1px solid var(--line)}
 .gtabs button.on{background:var(--bg);box-shadow:0 2px 0 var(--line)}
 .formula{font:600 18px Outfit;background:var(--soft);border-radius:12px;padding:12px 16px;margin:10px 0 16px}
 .exs{display:grid;gap:8px;margin-bottom:18px}
@@ -315,7 +320,7 @@ footer .logo{color:#fff}
     <a class="btn" href="#hablar">Empezar a hablar</a>
     <a class="btn ghost" href="#test">Hacer el test de nivel</a>
    </div>
-   <div class="facts"><span><b>4</b> tutores con avatar</span><span><b>800</b> diálogos</span><span><b>849</b> palabras</span><span><b>400</b> frases de pronunciación</span><span><b>4</b> niveles que se desbloquean</span><span>Gratis, sin registro</span></div>
+   <div class="facts"><span><b>4</b> tutores con avatar</span><span><b>800</b> diálogos</span><span><b>849</b> palabras</span><span><b>400</b> frases de pronunciación</span><span><b>400</b> lecciones de gramática</span><span><b>4</b> niveles que se desbloquean</span><span>Gratis, sin registro</span></div>
   </div>
   <svg class="scene" viewBox="0 0 560 440" role="img" aria-label="Ilustración: una alumna y un tutor conversando en inglés por videollamada">
    <defs>
@@ -525,9 +530,13 @@ footer .logo{color:#fff}
 <section class="band gram" id="gramatica">
  <div class="wrap">
   <h2>Gramática clara, sin rodeos</h2>
-  <p class="lead">Las estructuras que más usarás, explicadas en español, con ejemplos y un mini test para comprobar que lo has entendido.</p>
+  <p class="lead">Cien lecciones por nivel, de lo más básico a lo más avanzado, explicadas en español con fórmula, ejemplos, el error típico y un mini test. Completa las lecciones para ganar experiencia y abrir el nivel siguiente.</p>
+  <div class="lvtabs" id="gLv"></div>
   <div class="gwrap">
-   <div class="gtabs" id="gtabs" role="tablist"></div>
+   <div class="gside">
+    <input type="search" id="gSearch" placeholder="Buscar lección…" aria-label="Buscar lección de gramática">
+    <div class="gtabs" id="gtabs"></div>
+   </div>
    <div class="panel" id="gbody"></div>
   </div>
  </div>
@@ -683,7 +692,7 @@ function renderProgress(){
  $('#week').innerHTML=w;
  renderSteps();renderLvProg();
 }
-$('#reset').addEventListener('click',()=>{const b=$('#reset');if(b.dataset.c){P={xp:0,days:{},words:0,msgs:0,listen:0,pron:0,level:''};store.set('p',P);store.set('known',{});store.set('kw',{});store.set('dd',{});store.set('pp',{});KW={};DD={};PP={};b.dataset.c='';b.textContent='Reiniciar progreso';renderProgress();renderDLv();renderVLv();renderPLv();showDlg();renderDeck();renderPcats();resetP();toast('Progreso reiniciado')}else{b.dataset.c='1';b.textContent='Pulsa otra vez para confirmar'}});
+$('#reset').addEventListener('click',()=>{const b=$('#reset');if(b.dataset.c){P={xp:0,days:{},words:0,msgs:0,listen:0,pron:0,level:''};store.set('p',P);store.set('known',{});store.set('kw',{});store.set('dd',{});store.set('pp',{});store.set('gg',{});KW={};DD={};PP={};GG={};b.dataset.c='';b.textContent='Reiniciar progreso';renderProgress();renderDLv();renderVLv();renderPLv();renderGLv();renderGList();renderG();showDlg();renderDeck();renderPcats();resetP();toast('Progreso reiniciado')}else{b.dataset.c='1';b.textContent='Pulsa otra vez para confirmar'}});
 
 /* ---------- strip ---------- */
 const STRIP=[
@@ -832,43 +841,44 @@ const LEVELS=[
  {k:'dificil',n:'Difícil',cefr:'B2',xp:1000},
  {k:'avanzado',n:'Avanzado',cefr:'C1–C2',xp:2500}
 ];
-const COUNTS={"basico": {"d": 200, "v": 220, "p": 100}, "medio": {"d": 200, "v": 216, "p": 100}, "dificil": {"d": 200, "v": 200, "p": 100}, "avanzado": {"d": 200, "v": 213, "p": 100}};
+const COUNTS={"basico": {"d": 200, "v": 220, "p": 100, "g": 100}, "medio": {"d": 200, "v": 216, "p": 100, "g": 100}, "dificil": {"d": 200, "v": 200, "p": 100, "g": 100}, "avanzado": {"d": 200, "v": 213, "p": 100, "g": 100}};
 const LOCK='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3h1a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1zm2 0h6V7a3 3 0 0 0-6 0z"/></svg>';
 const FALLBACK_D=[
  {id:'basico-f1',t:'Planes para el sábado',c:'Planes',p:['emma','leo'],l:[[0,"Hey Leo, are you free on Saturday?"],[1,"I think so. Why? What's up?"],[0,"There's a food market in the park. Do you want to come with me?"],[1,"Sounds great! What time does it start?"],[0,"It opens at ten, but I want to get there at eleven."],[1,"Perfect. Shall we meet at the bus stop near my house?"]],q:[["¿Dónde está el mercado?",["En la playa","En el parque","En el centro comercial"],1],["¿A qué hora abre?",["A las 10:00","A las 11:00","A las 10:30"],0],["¿Dónde quedan?",["En el parque","En casa de Emma","En la parada del autobús"],2]]},
  {id:'basico-f2',t:'En la tienda de ropa',c:'Compras',p:['leo','priya'],l:[[1,"Hello! Can I help you?"],[0,"Yes, please. I'm looking for a blue T-shirt."],[1,"What size are you?"],[0,"Medium, I think."],[1,"Here you are. It's fifteen dollars."],[0,"Great, I'll take it. Can I pay by card?"]],q:[["¿Qué busca Leo?",["Una camiseta azul","Unos pantalones","Una chaqueta roja"],0],["¿Qué talla?",["Pequeña","Mediana","Grande"],1],["¿Cuánto cuesta?",["$50","$5","$15"],2]]}
 ];
-const DATA={d:{},v:{},p:{}};
+const DATA={d:{},v:{},p:{},g:{}};
 async function loadData(kind,k){
  if(DATA[kind][k])return DATA[kind][k];
  let a=null;
- try{const r=await fetch(`data/${{d:'dialogs',v:'vocab',p:'pron'}[kind]}-${k}.json`);if(!r.ok)throw new Error(r.status);a=await r.json();if(!Array.isArray(a))a=null}catch(e){a=null}
- if(!a)a=k==='basico'?(kind==='p'?Object.entries(PRON).flatMap(([c,xs])=>xs.map(x=>[x[0],x[1],c])):kind==='d'?FALLBACK_D:Object.entries(OLD_DECKS).flatMap(([th,ws])=>ws.map(w=>[w[0],w[1],w[2],w[3],w[4],th]))):[];
+ try{const r=await fetch(`data/${{d:'dialogs',v:'vocab',p:'pron',g:'gram'}[kind]}-${k}.json`);if(!r.ok)throw new Error(r.status);a=await r.json();if(!Array.isArray(a))a=null}catch(e){a=null}
+ if(!a)a=k==='basico'?(kind==='g'?GRAM:kind==='p'?Object.entries(PRON).flatMap(([c,xs])=>xs.map(x=>[x[0],x[1],c])):kind==='d'?FALLBACK_D:Object.entries(OLD_DECKS).flatMap(([th,ws])=>ws.map(w=>[w[0],w[1],w[2],w[3],w[4],th]))):[];
  DATA[kind][k]=a;return a;
 }
 let DD=store.get('dd',{});      // dialog id -> score
 let KW=store.get('kw',{});      // level:word -> 1
 const dDone=k=>Object.keys(DD).filter(x=>x.startsWith(k+'-')).length;
 const vDone=k=>Object.keys(KW).filter(x=>x.startsWith(k+':')).length;
-const levelDone=i=>{const k=LEVELS[i].k;return dDone(k)>=COUNTS[k].d||vDone(k)>=COUNTS[k].v||pDone(k)>=COUNTS[k].p};
+const full=(n,c)=>c>0&&n>=c;
+const levelDone=i=>{const k=LEVELS[i].k,c=COUNTS[k];return full(dDone(k),c.d)||full(vDone(k),c.v)||full(pDone(k),c.p)||full(gDone(k),c.g)};
 function calcUnlock(){let u=0;for(let i=1;i<LEVELS.length;i++){if(P.xp>=LEVELS[i].xp||levelDone(i-1)||(P.tu||0)>=i||(P.unl||0)>=i)u=i;else break}return u}
 const isOpen=i=>i<=calcUnlock();
-function needTx(i){const l=LEVELS[i],prev=LEVELS[i-1];return `Se abre con ${l.xp} XP o al completar el nivel ${prev.n} (sus diálogos, palabras o frases). Llevas ${P.xp} XP.`}
+function needTx(i){const l=LEVELS[i],prev=LEVELS[i-1];return `Se abre con ${l.xp} XP o al completar el nivel ${prev.n} (sus diálogos, palabras, frases o lecciones). Llevas ${P.xp} XP.`}
 function checkUnlock(){
  const u=calcUnlock();
  if(u>(P.unl||0)){P.unl=u;store.set('p',P);const l=LEVELS[u];
   $('#mT').textContent=`¡Nivel ${l.n} desbloqueado!`;
-  $('#mP').textContent=`Tienes ${COUNTS[l.k].d} diálogos, ${COUNTS[l.k].v} palabras y ${COUNTS[l.k].p} frases de pronunciación nuevas de nivel ${l.cefr} esperándote.`;
+  $('#mP').textContent=`Tienes ${COUNTS[l.k].d} diálogos, ${COUNTS[l.k].v} palabras y ${COUNTS[l.k].p} frases de pronunciación y ${COUNTS[l.k].g} lecciones de gramática nuevas de nivel ${l.cefr} esperándote.`;
   $('#lvModal').classList.remove('hide');$('#mGo').focus();
-  renderDLv();renderVLv();renderPLv();renderLvProg();
+  renderDLv();renderVLv();renderPLv();renderGLv();renderLvProg();
  }
 }
-$('#mGo').addEventListener('click',()=>{$('#lvModal').classList.add('hide');const u=P.unl||0;dLv=u;vLv=u;pLv=u;renderDLv();renderVLv();renderPLv();openDlgLevel();openVocabLevel();openPronLevel();document.getElementById('escuchar').scrollIntoView()});
+$('#mGo').addEventListener('click',()=>{$('#lvModal').classList.add('hide');const u=P.unl||0;dLv=u;vLv=u;pLv=u;gLv=u;renderDLv();renderVLv();renderPLv();renderGLv();openDlgLevel();openVocabLevel();openPronLevel();openGramLevel();document.getElementById('escuchar').scrollIntoView()});
 $('#lvModal').addEventListener('click',e=>{if(e.target.id==='lvModal')$('#lvModal').classList.add('hide')});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#lvModal').classList.add('hide')});
 function lvTabsHTML(cur,kind){
  return LEVELS.map((l,i)=>{
-  const open=isOpen(i),done=kind==='d'?dDone(l.k):kind==='v'?vDone(l.k):pDone(l.k),tot=COUNTS[l.k][kind];
+  const open=isOpen(i),done=kind==='d'?dDone(l.k):kind==='v'?vDone(l.k):kind==='g'?gDone(l.k):pDone(l.k),tot=COUNTS[l.k][kind];
   return `<button class="lvt ${i===cur?'on':''} ${open?'':'lock'}" data-lv="${i}" aria-pressed="${i===cur}"><b>${open?'':LOCK}${l.n}</b><small>${l.cefr} · ${open?`${done} / ${tot}`:`${l.xp} XP`}</small><span class="mini"><i style="width:${open?Math.min(100,done/tot*100):0}%"></i></span></button>`}).join('');
 }
 function renderLvProg(){
@@ -877,6 +887,7 @@ function renderLvProg(){
   return `<div><h4><span>${l.n}</span><span class="tag" style="background:#ffffff22;color:#fff">${open?l.cefr:'Bloqueado'}</span></h4>
   <div class="r"><span>Diálogos</span><span>${d} / ${c.d}</span></div><div class="b"><i style="width:${d/c.d*100}%"></i></div>
   <div class="r"><span>Palabras</span><span>${v} / ${c.v}</span></div><div class="b"><i style="width:${v/c.v*100}%"></i></div>
+  <div class="r"><span>Gramática</span><span>${gDone(l.k)} / ${c.g}</span></div><div class="b"><i style="width:${gDone(l.k)/c.g*100}%"></i></div>
   <div class="r"><span>Pronunciación</span><span>${pDone(l.k)} / ${c.p}</span></div><div class="b"><i style="width:${pDone(l.k)/c.p*100}%"></i></div>
   ${open?'':`<p>${needTx(i)}</p>`}</div>`}).join('');
 }
@@ -967,7 +978,7 @@ function initLevels(){
  const old=store.get('known',{});OLDW=new Set();
  for(const k of Object.keys(old)){const [th,i]=k.split(':');const w=OLD_DECKS[th]&&OLD_DECKS[th][+i];if(w)OLDW.add(w[0].toLowerCase())}
  if(OLDW.size)store.set('known',{});
- dLv=Math.min(pos.lv||0,calcUnlock());vLv=Math.min(vpos.lv||0,calcUnlock());pLv=Math.min(ppos.lv||0,calcUnlock());checkUnlock();renderDLv();renderVLv();renderPLv();openDlgLevel();openVocabLevel();openPronLevel();renderLvProg();
+ dLv=Math.min(pos.lv||0,calcUnlock());vLv=Math.min(vpos.lv||0,calcUnlock());pLv=Math.min(ppos.lv||0,calcUnlock());gLv=Math.min(gpos.lv||0,calcUnlock());checkUnlock();renderDLv();renderVLv();renderPLv();renderGLv();openDlgLevel();openVocabLevel();openPronLevel();openGramLevel();renderLvProg();
 }
 
 /* ---------- pronunciation ---------- */
@@ -1122,22 +1133,68 @@ const GRAM=[
  {t:'Condicionales',s:'Si pasa esto…',f:'1º: If + presente, will · 2º: If + pasado, would',x:'El primero habla de situaciones reales y probables; el segundo de situaciones imaginarias o poco probables.',ex:[['If it rains, we\'ll stay at home.','Si llueve, nos quedaremos en casa.'],['If I had more time, I would learn Italian.','Si tuviera más tiempo, aprendería italiano.'],['If I were you, I\'d call her.','Yo que tú, la llamaría.']],w:'Nunca uses will en la parte del if: «If it will rain» ✗ → «If it rains» ✓',q:[['If you heat ice, it ___.',['melts','would melt','melted'],0],['If I ___ rich, I would travel the world.',['am','were','will be'],1]]},
  {t:'Preposiciones in / on / at',s:'Tiempo y lugar',f:'in (meses, años, ciudades) · on (días, fechas) · at (horas, puntos)',x:'At es lo más preciso, on algo intermedio, in lo más amplio.',ex:[['The meeting is at 3 p.m. on Monday.','La reunión es a las 3 el lunes.'],['I was born in 1995 in Mexico.','Nací en 1995 en México.'],['She\'s at the airport.','Está en el aeropuerto.']],w:'Expresiones fijas: in the morning, at night, on the weekend (EE. UU.) / at the weekend (R. U.).',q:[['See you ___ Friday!',['in','on','at'],1],['The film starts ___ eight o\'clock.',['at','in','on'],0]]}
 ];
-let gi=0;
-function renderG(){
- $('#gtabs').innerHTML=GRAM.map((g,i)=>`<button role="tab" aria-selected="${i===gi}" class="${i===gi?'on':''}" data-g="${i}">${g.t}<small>${g.s}</small></button>`).join('');
- const g=GRAM[gi];
- $('#gbody').innerHTML=`<h3 style="font-size:28px">${g.t}</h3><p>${g.x}</p><div class="formula">${g.f}</div>
- <div class="exs">${g.ex.map(([e,s],i)=>`<div><span><button class="say" data-gx="${i}" aria-label="Escuchar" style="background:none;border:0;color:inherit;padding:0 6px 0 0">${ICON.spk}</button>${esc(e)}</span><span>${s}</span></div>`).join('')}</div>
- <div class="warn">${esc(g.w)}</div>
- <h4>Compruébalo</h4>${g.q.map(([q,o],i)=>`<div class="q"><p>${esc(q)}</p><div class="opts" style="grid-template-columns:repeat(auto-fit,minmax(120px,1fr))">${o.map((x,j)=>`<button class="opt" data-gq="${i}" data-o="${j}">${esc(x)}</button>`).join('')}</div></div>`).join('')}`;
+let GG=store.get('gg',{});
+const gDone=k=>Object.keys(GG).filter(x=>x.startsWith(k+'-')&&GG[x]>=2).length;
+let gpos=store.get('gpos',{lv:0,i:{}});
+let gLv=0,gList=[],gi=0,gAns={};
+const gkey=i=>LEVELS[gLv].k+'-'+i;
+function renderGLv(){$('#gLv').innerHTML=lvTabsHTML(gLv,'g')}
+$('#gLv').addEventListener('click',e=>{const b=e.target.closest('[data-lv]');if(!b)return;const i=+b.dataset.lv;if(!isOpen(i)){toast(needTx(i));return}gLv=i;renderGLv();openGramLevel()});
+async function openGramLevel(){
+ $('#gbody').innerHTML='<p class="note">Cargando lecciones…</p>';
+ const lv=gLv;const a=await loadData('g',LEVELS[lv].k);if(lv!==gLv)return;
+ gList=a;gpos.lv=lv;store.set('gpos',gpos);
+ const sv=gpos.i[LEVELS[lv].k];
+ gi=typeof sv==='number'&&sv<a.length?sv:Math.max(0,a.findIndex((_,i)=>!(GG[gkey(i)]>=2)));
+ renderGList();renderG();
 }
-$('#gtabs').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;gi=+b.dataset.g;renderG()});
+function renderGList(){
+ const q=($('#gSearch').value||'').trim().toLowerCase();
+ $('#gtabs').innerHTML=gList.map((g,i)=>(!q||(g.t+' '+g.s).toLowerCase().includes(q))?`<button class="${i===gi?'on':''}" data-g="${i}" aria-current="${i===gi}"><span class="n">${i+1}.</span><span>${esc(g.t)}<small>${esc(g.s)}</small></span><span class="ck">${GG[gkey(i)]>=2?'✓':''}</span></button>`:'').join('')||'<p class="note">Ninguna lección coincide.</p>';
+ const c=$('#gtabs .on');if(c&&!q)c.scrollIntoView({block:'nearest'});
+}
+function renderG(){
+ const g=gList[gi];
+ if(!g){$('#gbody').innerHTML='<p class="note">No se pudieron cargar las lecciones de este nivel.</p>';return}
+ gpos.i[LEVELS[gLv].k]=gi;store.set('gpos',gpos);gAns={};
+ const done=GG[gkey(gi)]>=2;
+ $('#gbody').innerHTML=`<span class="tag">${LEVELS[gLv].n} · lección ${gi+1} de ${gList.length}${done?' · completada ✓':''}</span>
+ <h3 style="font-size:28px;margin-top:10px">${esc(g.t)}</h3><p>${esc(g.x)}</p><div class="formula">${esc(g.f)}</div>
+ <div class="exs">${g.ex.map(([e,s],i)=>`<div><span><button class="say" data-gx="${i}" aria-label="Escuchar" style="background:none;border:0;color:inherit;padding:0 6px 0 0">${ICON.spk}</button>${esc(e)}</span><span>${esc(s)}</span></div>`).join('')}</div>
+ <div class="warn">${esc(g.w)}</div>
+ <h4>Compruébalo</h4>${g.q.map(([q,o],i)=>`<div class="q"><p>${i+1}. ${esc(q)}</p><div class="opts" style="grid-template-columns:repeat(auto-fit,minmax(140px,1fr))">${o.map((x,j)=>`<button class="opt" data-gq="${i}" data-o="${j}">${esc(x)}</button>`).join('')}</div></div>`).join('')}
+ <p class="tag" id="gScore">Responde las ${g.q.length} preguntas</p>
+ <div class="gnav"><button class="btn ghost sm" data-gn="-1">Lección anterior</button><button class="btn sm" data-gn="1">Siguiente lección</button></div>`;
+}
+function goG(step){
+ const n=gi+step;
+ if(n<0){toast('Es la primera lección del nivel');return}
+ if(n>=gList.length){
+  if(gLv+1<LEVELS.length&&isOpen(gLv+1)){gLv++;renderGLv();openGramLevel();toast(`Pasas al nivel ${LEVELS[gLv].n}`)}
+  else if(gLv+1<LEVELS.length)toast(`Has llegado al final. ${needTx(gLv+1)}`);
+  else toast('¡Has completado toda la gramática!');
+  return;
+ }
+ gi=n;renderGList();renderG();document.getElementById('gbody').scrollIntoView({block:'nearest'});
+}
+$('#gtabs').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(!b)return;gi=+b.dataset.g;renderGList();renderG()});
+$('#gSearch').addEventListener('input',renderGList);
 $('#gbody').addEventListener('click',e=>{
- const s=e.target.closest('[data-gx]');if(s){say(GRAM[gi].ex[+s.dataset.gx][0],tutor.voice,1);return}
+ const nv=e.target.closest('[data-gn]');if(nv){goG(+nv.dataset.gn);return}
+ const g=gList[gi];if(!g)return;
+ const s=e.target.closest('[data-gx]');if(s){say(g.ex[+s.dataset.gx][0],tutor.voice,1);return}
  const b=e.target.closest('[data-gq]');if(!b||b.parentNode.dataset.done)return;
- b.parentNode.dataset.done=1;const ok=GRAM[gi].q[+b.dataset.gq][2];
+ const qi=+b.dataset.gq;b.parentNode.dataset.done=1;const ok=g.q[qi][2];
  b.parentNode.querySelectorAll('.opt').forEach((x,j)=>{if(j===ok)x.classList.add('ok');else if(x===b)x.classList.add('no')});
- if(+b.dataset.o===ok)addXP(4,'¡Correcto!');
+ gAns[qi]=+b.dataset.o===ok;
+ if(Object.keys(gAns).length===g.q.length){
+  const n=Object.values(gAns).filter(Boolean).length,k=gkey(gi),first=!(GG[k]>=2);
+  GG[k]=Math.max(n,GG[k]||0);store.set('gg',GG);
+  $('#gScore').textContent=n>=2?`${n} de ${g.q.length} correctas · lección completada`:`${n} de ${g.q.length} correctas · repasa la explicación e inténtalo otra vez`;
+  if(n>=2&&first)addXP(n*4+5,'Lección completada');else if(n>=2)toast('Repaso completado');
+  if(n<2){const r=document.createElement('button');r.className='btn sm blue';r.textContent='Repetir el test';r.style.marginLeft='8px';r.onclick=()=>renderG();$('#gScore').after(r)}
+  renderGList();renderGLv();renderLvProg();checkUnlock();
+ }
 });
 
 /* ---------- path ---------- */
@@ -1187,7 +1244,7 @@ $('#tBox').addEventListener('click',e=>{
 /* ---------- init ---------- */
 renderTutors();renderStage();
 if(P.level&&W[P.level])$('#lvl').value=P.level;
-startChat();renderG();renderTest();renderProgress();initLevels();
+startChat();renderTest();renderProgress();initLevels();
 
 /* ---------- speech recognition ---------- */
 {
