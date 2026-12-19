@@ -1217,7 +1217,7 @@ async function openGramLevel(){
 function renderGList(){
  const q=($('#gSearch').value||'').trim().toLowerCase();
  $('#gtabs').innerHTML=gList.map((g,i)=>(!q||(g.t+' '+g.s).toLowerCase().includes(q))?`<button class="${i===gi?'on':''}" data-g="${i}" aria-current="${i===gi}"><span class="n">${i+1}.</span><span>${esc(g.t)}<small>${esc(g.s)}</small></span><span class="ck">${GG[gkey(i)]>=2?'✓':''}</span></button>`:'').join('')||'<p class="note">Ninguna lección coincide.</p>';
- const c=$('#gtabs .on');if(c&&!q)c.scrollIntoView({block:'nearest'});
+ const c=$('#gtabs .on');if(c&&!q){const g=$('#gtabs');g.scrollTop+=c.getBoundingClientRect().top-g.getBoundingClientRect().top-40}
 }
 function renderG(){
  const g=gList[gi];
